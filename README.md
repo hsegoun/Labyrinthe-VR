@@ -9,7 +9,7 @@ Application VR Unity pour **Meta Quest 3**.
 |---|---|---|
 | Henock SEGOUN | Gestion de projet et intégration | _à compléter_ |
 | _à compléter_ | Interactions VR | |
-| _à compléter_ | Locomotion, ergonomie et interface | |
+| Jean Regis Kabeya | Locomotion, ergonomie et interface | |
 | _à compléter_ | Environnement et systèmes | |
 | _à compléter_ | Tests, build et performance | |
 
