@@ -7,9 +7,9 @@ Application VR Unity pour **Meta Quest 3**.
 
 | Membre | Rôle principal | Compte GitHub |
 |---|---|---|
-| Henock SEGOUN | Gestion de projet et intégration | _à compléter_ |
+| Henock SEGOUN | Gestion de projet et intégration | hsegoun |
 | _à compléter_ | Interactions VR | |
-| Jean Regis Kabeya | Locomotion, ergonomie et interface | |
+| Jean Regis Kabeya | Locomotion, ergonomie et interface | regis685 |
 | _à compléter_ | Environnement et systèmes | |
 | _à compléter_ | Tests, build et performance | |
 
@@ -37,8 +37,9 @@ Extension prévue si le temps le permet : un Gardien aveugle qui chasse au son.
 
 ## Version de Unity et packages XR
 
-- Unity : _à compléter (version du laboratoire)_
-- OpenXR, XR Interaction Toolkit, Meta XR Audio SDK : _versions à compléter_
+- Unity : **6000.6.7f1** (Universal Render Pipeline 17.6.0)
+- OpenXR 1.18.0, Meta OpenXR 2.6.1, XR Interaction Toolkit 3.6.1, XR Hands 1.9.0, XR Management 4.7.0
+- Meta XR Audio SDK : _à ajouter (audio spatial avancé)_
 
 ## Ouvrir et construire le projet
 
