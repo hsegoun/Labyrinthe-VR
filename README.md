@@ -26,7 +26,7 @@ Extension prévue si le temps le permet : un Gardien aveugle qui chasse au son.
 | # | Critère | Réalisation |
 |---|---|---|
 | 1 | Environnement immersif | Labyrinthe à l'échelle humaine |
-| 2 | Locomotion | Téléportation, déplacement continu avec vignette, rotation par crans |
+| 2 | Locomotion | déplacement continu avec vignette |
 | 3 | Interactions (5) | Clé dans une serrure, levier, pierre sur plaque de pression, cylindre à symboles, saisie à distance (rayon) |
 | 4 | Retour utilisateur | Son, vibration, lumière, animation |
 | 5 | Interface immersive | Montre au poignet, panneaux dans le monde |
