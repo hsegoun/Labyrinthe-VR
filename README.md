@@ -10,7 +10,7 @@ Application VR Unity pour **Meta Quest 3**.
 | Henock SEGOUN | Gestion de projet et intégration | hsegoun |
 | _à compléter_ | Interactions VR | |
 | Jean Regis Kabeya | Locomotion, ergonomie et interface | regis685 |
-| _à compléter_ | Environnement et systèmes | |
+| Mohamed Souley.K | Environnement et systèmes | promomo722 |
 | _à compléter_ | Tests, build et performance | |
 
 ## Objectif et scénario d'utilisation
@@ -26,7 +26,7 @@ Extension prévue si le temps le permet : un Gardien aveugle qui chasse au son.
 | # | Critère | Réalisation |
 |---|---|---|
 | 1 | Environnement immersif | Labyrinthe à l'échelle humaine |
-| 2 | Locomotion | Téléportation, déplacement continu avec vignette, rotation par crans |
+| 2 | Locomotion | déplacement continu avec vignette |
 | 3 | Interactions (5) | Clé dans une serrure, levier, pierre sur plaque de pression, cylindre à symboles, saisie à distance (rayon) |
 | 4 | Retour utilisateur | Son, vibration, lumière, animation |
 | 5 | Interface immersive | Montre au poignet, panneaux dans le monde |
@@ -57,7 +57,7 @@ Assets/_Project/
 ├── Materials/
 ├── Prefabs/      (Environment, Gameplay, Player, UI)
 ├── Scenes/       (MainScene.unity, Sandboxes/)
-└── Scripts/      (AI, Core, Interactions, Locomotion)
+└── Scripts/      (AI, Core, Interactions, Locomotion, génération )
 docs/
 ├── reunions/     traces des réunions
 ├── CREDITS.md    ressources externes et licences
