@@ -24,11 +24,6 @@ public class HeadCollisionFade : MonoBehaviour
     [Tooltip("Au-delà de cette distance en une image, on considère que c'est une téléportation ou un respawn.")]
     [SerializeField] private float teleportThreshold = 1f;
 
-    [Header("Debug (lecture seule, pendant le Play)")]
-    [SerializeField] private bool dbgTeteDansMur;
-    [SerializeField] private bool dbgMurTraverse;
-    [SerializeField] private string dbgObjetLePlusProche;
-
     private Vector3 lastValidHeadPosition;
     private bool initialized;
 
@@ -54,12 +49,15 @@ public class HeadCollisionFade : MonoBehaviour
             initialized = true;
         }
 
+        // 1. La tête touche-t-elle un mur ?
         bool overlapping = Physics.CheckSphere(
             head, headRadius, wallLayers, QueryTriggerInteraction.Ignore);
 
+        // 2. Un mur se trouve-t-il entre la dernière position valide et la tête ?
         bool crossedWall = Physics.Linecast(
             lastValidHeadPosition, head, wallLayers, QueryTriggerInteraction.Ignore);
 
+        // 3. Téléportation ou respawn : grand saut en une image -> nouvelle position valide
         if (!overlapping && Vector3.Distance(lastValidHeadPosition, head) > teleportThreshold)
         {
             crossedWall = false;
@@ -74,24 +72,6 @@ public class HeadCollisionFade : MonoBehaviour
 
         float target = headBlocked ? 1f : 0f;
         fadeCanvas.alpha = Mathf.MoveTowards(fadeCanvas.alpha, target, fadeSpeed * Time.deltaTime);
-
-        UpdateDebug(head, overlapping, crossedWall);
-    }
-
-    // Affiche dans l'Inspector ce que le script détecte autour de la tête (tous layers confondus)
-    private void UpdateDebug(Vector3 head, bool overlapping, bool crossedWall)
-    {
-        dbgTeteDansMur = overlapping;
-        dbgMurTraverse = crossedWall;
-
-        Collider[] nearby = Physics.OverlapSphere(head, 0.5f, ~0, QueryTriggerInteraction.Ignore);
-        dbgObjetLePlusProche = "aucun objet à moins de 50 cm";
-        foreach (Collider c in nearby)
-        {
-            if (c.transform.IsChildOf(transform.root)) continue; // ignorer le joueur lui-même
-            dbgObjetLePlusProche = c.name + "  (layer : " + LayerMask.LayerToName(c.gameObject.layer) + ")";
-            break;
-        }
     }
 
     private void OnDrawGizmosSelected()
