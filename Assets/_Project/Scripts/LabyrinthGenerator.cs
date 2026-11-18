@@ -297,6 +297,23 @@ public static class LabyrinthGenerator
         BuildLightProbes(lights);
         ConfigureEnvironment(baked);
         AddTeleportationArea(floors);
+               // Murs, sols et plafonds sur le layer "walls" (utilisé par HeadCollisionFade)
+        int wallsLayer = LayerMask.NameToLayer("walls");
+        if (wallsLayer >= 0)
+        {
+            foreach (string groupName in new[] { "Walls", "Floors", "Ceilings" })
+            {
+                Transform group = root.transform.Find(groupName);
+                if (group == null) continue;
+                foreach (Transform t in group.GetComponentsInChildren<Transform>(true))
+                    t.gameObject.layer = wallsLayer;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[Labyrinthe] Layer 'walls' introuvable : le fondu au noir ne fonctionnera pas.");
+        }
+
 
                 if (!Application.isPlaying)
         {
