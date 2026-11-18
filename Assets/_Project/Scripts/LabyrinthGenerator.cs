@@ -298,9 +298,12 @@ public static class LabyrinthGenerator
         ConfigureEnvironment(baked);
         AddTeleportationArea(floors);
 
-        AssetDatabase.SaveAssets();
-        EditorSceneManager.MarkSceneDirty(root.scene);
-        Selection.activeGameObject = root;
+                if (!Application.isPlaying)
+        {
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(root.scene);
+            Selection.activeGameObject = root;
+        }
 
         Debug.Log("<color=cyan>[Labyrinthe v0.1] Génération terminée" +
                   (baked ? " - lance maintenant Window > Rendering > Lighting > Generate Lighting." : " (aperçu temps réel, ne pas utiliser pour le build Quest).") +
