@@ -8,10 +8,10 @@ Application VR Unity pour **Meta Quest 3**.
 | Membre | Rôle principal | Compte GitHub |
 |---|---|---|
 | Henock SEGOUN | Gestion de projet et intégration | hsegoun |
-| _à compléter_ | Interactions VR | |
+| Kenneth | Interactions VR | _à compléter_ |
 | Jean Regis Kabeya | Locomotion, ergonomie et interface | regis685 |
 | Mohamed Souley.K | Environnement et systèmes | promomo722 |
-| _à compléter_ | Tests, build et performance | |
+| Maxumm | Tests, build et performance | _à compléter_ |
 
 ## Objectif et scénario d'utilisation
 
