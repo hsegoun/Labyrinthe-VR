@@ -1,0 +1,10 @@
+# ninja log v5
+1	1026	1795554156717872969	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	a8983bde45118eb1
+1	1044	1795554156734301333	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	e557249e4a7e60df
+0	1054	1795554156743097807	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	55fbc522bc503d3c
+1	1062	1795554156754592537	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	cd1ae5b6a2065169
+0	1082	1795554156776145369	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	ade3448ae1ee7d35
+2	1160	1795554156852846221	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	9ad1a6f70583a7b1
+1	1289	1795554156981589294	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	1a87e543df172314
+0	1388	1795554157082877442	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f3ac1ee05f47c0b7
+1388	1439	1795554157134056829	/Users/jvnregiskabeya/labyrinth_escape/Labyrinthe-VR/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4n2x6if5/obj/arm64-v8a/libgame.so	b32da6a8ecee1af6
