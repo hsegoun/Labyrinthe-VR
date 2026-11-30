@@ -55,6 +55,17 @@ public class PauseMenu : MonoBehaviour
         menuPanel.SetActive(false);
     }
 
+    void Update()
+    {
+        // Raccourci pour tester dans l'éditeur sans casque
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            Toggle();
+
+        // Test des messages (à retirer plus tard)
+        if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame && GameMessages.Instance != null)
+            GameMessages.Instance.Show("Porte verrouillée !");
+    }
+
     void OnMenuPressed(InputAction.CallbackContext _) => Toggle();
 
     public void Toggle()
@@ -111,7 +122,12 @@ public class PauseMenu : MonoBehaviour
 
     public void QuitGame()
     {
+#if UNITY_EDITOR
+        // Dans l'éditeur, Application.Quit() ne fait rien : on arrête le mode Play
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
+#endif
     }
 
     /// <summary>Place le menu devant le regard du joueur, à l'horizontale.</summary>
