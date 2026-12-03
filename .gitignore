@@ -77,3 +77,17 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 # Les APK vont dans les Releases GitHub, pas dans le dépôt (livrable 3)
+
+# Sources téléchargées (Poly Haven, Blender) : jamais hors de Assets/.
+# Les .exr importés dans Assets/ restent versionnés (Git LFS).
+*.zip
+*.blend
+*.blend1
+*.exr
+!/[Aa]ssets/**/*.zip
+!/[Aa]ssets/**/*.blend
+!/[Aa]ssets/**/*.blend1
+!/[Aa]ssets/**/*.exr
+
+# Fichiers temporaires de build Android
+.utmp/
