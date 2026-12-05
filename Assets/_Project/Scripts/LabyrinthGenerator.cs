@@ -33,7 +33,7 @@ using Object = UnityEngine.Object;
 //  - Ne touche à rien hors de [Labyrinth_Root] : ni caméra, ni rig XR, ni joueur, ni sélection.
 //    (Placer le joueur au spawn : menu Labyrinthe > 4, à lancer seulement si on le veut.)
 // ============================================================================
-public static class LabyrinthGenerator
+public static partial class LabyrinthGenerator
 {
     // ===================== DIMENSIONS (mètres) =====================
     private const float TILE = 2.4f;
@@ -445,6 +445,7 @@ public static class LabyrinthGenerator
         EnsureFolder(GEN_DIR + "/Animations");
         EnsureFolder(CUSTOM_TEX_DIR);
         CreateMaterials();
+        ApplyAssetMaterials(); // Poly Haven : surfaces par salle, portes, métal rouillé (habillage, voir LabyrinthGenerator.Habillage.cs)
 
         GameObject root = new GameObject(ROOT_NAME);
         Undo.RegisterCreatedObjectUndo(root, "Générer Labyrinthe v3");
@@ -537,7 +538,14 @@ public static class LabyrinthGenerator
         // ---------------- PASSE 3 : décor des salles ----------------
         BuildDecorPillars(decor);
         BuildPartitions(decor);
-        foreach (Spot s in Chairs) BuildChair($"Chaise_{s.r}_{s.c}", CellCenter(s.r, s.c) + s.offset, s.yaw, Sub(decor, ZoneName(s.r, s.c)));
+        DressRooms(decor, walls, floors, lights); // meubles et objets Poly Haven des 5 salles
+        DressCorridors(decor);                    // caméras de surveillance sur le chemin principal
+        for (int i = 0; i < Chairs.Length; i++)
+        {
+            Spot s = Chairs[i];
+            if (!DressChair(s, i, Sub(decor, ZoneName(s.r, s.c))))
+                BuildChair($"Chaise_{s.r}_{s.c}", CellCenter(s.r, s.c) + s.offset, s.yaw, Sub(decor, ZoneName(s.r, s.c)));
+        }
         foreach (Writing w in Writings) BuildWriting(w, Sub(gore, ZoneName(w.r, w.c)));
         for (int i = 0; i < RoomSigns.Length; i++) BuildRoomSign(i);
         foreach (Spot s in BodyBags) BuildBodyBag($"Housse_{s.r}_{s.c}", CellCenter(s.r, s.c) + s.offset, s.yaw, Sub(gore, ZoneName(s.r, s.c)));
@@ -553,6 +561,7 @@ public static class LabyrinthGenerator
         {
             Spot s = HumansSitting[i];
             Vector3 fwd = Quaternion.Euler(0f, s.yaw, 0f) * Vector3.forward;
+            if (SpecialSitting(i, Sub(gore, ZoneName(s.r, s.c)))) continue; // sur le canapé (salle 1), sur un bureau (salle 3)
             BuildSittingHuman($"Cadavre_Adosse_{i}", CellCenter(s.r, s.c) - fwd * 0.98f + s.offset, s.yaw, Sub(gore, ZoneName(s.r, s.c)), i);
         }
         for (int i = 0; i < HumansHanging.Length; i++)
@@ -564,6 +573,7 @@ public static class LabyrinthGenerator
         {
             Spot s = MonstersCrawling[i];
             float scale = RoomAt(s.r, s.c) != null ? 1f : 0.75f; // plus petits dans les couloirs : le passage reste dégagé
+            if (i == 0 && LivingCrawler($"Monstre_Rampant_Vivant_{i}", CellCenter(s.r, s.c) + s.offset, Sub(gore, ZoneName(s.r, s.c)))) continue; // salle 2 : rampe entre les piliers
             BuildMonsterCrawler($"Monstre_Rampant_{i}", CellCenter(s.r, s.c) + s.offset, s.yaw, scale, Sub(gore, ZoneName(s.r, s.c)), i);
         }
         for (int i = 0; i < MonstersSlumped.Length; i++)
@@ -588,7 +598,9 @@ public static class LabyrinthGenerator
         BuildPit(Sub(walls, "Zone5_Fosse"), triggers);
         BuildLightProbes(lights);
         ConfigureEnvironment(baked);
+        ApplyAmbiance();
         AddTeleportationArea(floors);
+        BuildAudio(root.transform); // sons : pas, portes, ambiances, frayeurs (LabyrinthGenerator.Audio.cs)
 
         // Murs, sols et plafonds sur le layer "walls" (utilisé par HeadCollisionFade, rôle 3)
         int wallsLayer = LayerMask.NameToLayer("walls");
@@ -746,7 +758,7 @@ public static class LabyrinthGenerator
         bool dimCorridor = !inRoom && !deadEnd && !_mainPath.Contains(new Vector2Int(r, c));
         bool dead = mode == 1 || (dimCorridor && _rng.NextDouble() < DEAD_PANEL_CHANCE);
         Vector3 panelPos = cc + new Vector3(0f, WALL_H - 0.005f, 0.3f);
-        CreateBox($"Panel_{r}_{c}", panelPos, new Vector3(1.2f, 0.02f, 0.6f), group, dead ? _matPanelOff : _matPanelOn, Kind.Detail, false);
+        CeilingPanel(r, c, panelPos, group, dead); // néon Poly Haven (dalle procédurale si absent)
 
         if (mode == 1)
         {
@@ -763,10 +775,10 @@ public static class LabyrinthGenerator
         Vector3 lightPos = panelPos + Vector3.down * 0.3f;
         if (!deadEnd)
         {
-            float intensity = inRoom ? ROOM_INTENSITY : dimCorridor ? DIM_INTENSITY : BAKED_INTENSITY;
+            float intensity = (inRoom ? ROOM_INTENSITY : dimCorridor ? DIM_INTENSITY : BAKED_INTENSITY) * RoomLightFactor(r, c);
             float range = inRoom ? ROOM_RANGE : dimCorridor ? DIM_RANGE : BAKED_RANGE;
             if (!baked) { intensity *= REALTIME_INTENSITY / BAKED_INTENSITY; range += 1f; }
-            NewLight($"Light_{r}_{c}", lightPos, group, LIGHT_COLOR, intensity, range, baked);
+            NewLight($"Light_{r}_{c}", lightPos, group, inRoom ? RoomLightColor(r, c) : LIGHT_COLOR, intensity, range, baked);
             return;
         }
 
@@ -816,7 +828,8 @@ public static class LabyrinthGenerator
                 string zone = ZoneName(cellRow, c);
                 bool pit = IsPit(cellRow, c);
                 int start = c;
-                while (c < Cols && _hW[vr, c] && _hS[vr, c] == side && ZoneName(cellRow, c) == zone && IsPit(cellRow, c) == pit) c++;
+                Kit runKit = KitAt(cellRow, c);
+                while (c < Cols && _hW[vr, c] && _hS[vr, c] == side && ZoneName(cellRow, c) == zone && IsPit(cellRow, c) == pit && KitAt(cellRow, c) == runKit) c++;
                 int end = c;
 
                 Kit kit = KitAt(cellRow, start);
@@ -857,7 +870,8 @@ public static class LabyrinthGenerator
                 string zone = ZoneName(r, cellCol);
                 bool pit = IsPit(r, cellCol);
                 int start = r;
-                while (r < Rows && _vW[r, vc] && _vS[r, vc] == side && ZoneName(r, cellCol) == zone && IsPit(r, cellCol) == pit) r++;
+                Kit runKit = KitAt(r, cellCol);
+                while (r < Rows && _vW[r, vc] && _vS[r, vc] == side && ZoneName(r, cellCol) == zone && IsPit(r, cellCol) == pit && KitAt(r, cellCol) == runKit) r++;
                 int end = r;
 
                 Kit kit = KitAt(start, cellCol);
@@ -1128,6 +1142,8 @@ public static class LabyrinthGenerator
                 break;
         }
 
+        DressDeadEnd(cc, back, side, g, i, id); // béquilles, tabouret, canette rouillée
+
         // Commun à tous : crasse au pied des murs latéraux et éclaboussure sur l'un d'eux
         WallDecal($"X_Crasse_{id}_0", cc + side * 1.1f + Vector3.up * 0.32f, -side, 0f, 1.3f, 0.6f, 13, g);
         WallDecal($"X_Crasse_{id}_1", cc - side * 1.1f + Vector3.up * 0.32f, side, 0f, 1.3f, 0.6f, 13, g);
@@ -1159,6 +1175,7 @@ public static class LabyrinthGenerator
     {
         Vector3 p = CellCenter(s.r, s.c) + s.offset;
         Transform swing = BuildHangingChain($"Crochet_{s.r}_{s.c}", p, 1.1f, true, parent, variant);
+        HookCorpse(swing, variant); // salle 4 : civils accrochés aux crochets 0 et 2
         Part(swing, "Lambeau", new Vector3(0.1f, -1.55f, 0f), new Vector3(0.3f, 0.55f, 0.05f), _matBlood, Kind.Dynamic, Quaternion.Euler(0f, 0f, 8f));
         swing.parent.rotation = Quaternion.Euler(0f, s.yaw, 0f);
         FloorDecal($"Crochet_Flaque_{s.r}_{s.c}", p, RandomFlatDir(), 0.9f, 0.9f, 10, parent);
@@ -1260,6 +1277,11 @@ public static class LabyrinthGenerator
 
     private static void BuildLyingHuman(string name, Vector3 floorPos, Vector3 headDir, bool faceDown, Transform parent, int variant)
     {
+        if (MixamoLying(name, floorPos, headDir, faceDown, parent))
+        {
+            FloorDecal(name + "_Flaque", floorPos + headDir * 0.15f, RandomFlatDir(), 1.3f, 1.3f, 10 + variant % 2, parent);
+            return;
+        }
         Quaternion rot = Quaternion.LookRotation(faceDown ? Vector3.down : Vector3.up, headDir); // +Y local = vers la tête
         GameObject root = new GameObject(name);
         root.transform.SetParent(parent);
@@ -1273,6 +1295,12 @@ public static class LabyrinthGenerator
     {
         Quaternion rot = Quaternion.Euler(0f, yaw, 0f);
         Vector3 fwd = rot * Vector3.forward;
+        if (MixamoSitting(name, floorAtWall, yaw, parent))
+        {
+            WallDecal(name + "_Glissade", floorAtWall - fwd * 0.12f + Vector3.up * 0.95f, fwd, 0f, 0.5f, 1.1f, 4 + variant % 2, parent);
+            FloorDecal(name + "_Flaque", floorAtWall + fwd * 0.45f, fwd, 1.2f, 1.2f, 10, parent);
+            return;
+        }
         GameObject root = new GameObject(name);
         root.transform.SetParent(parent);
         root.transform.SetPositionAndRotation(floorAtWall, rot);
@@ -1299,10 +1327,13 @@ public static class LabyrinthGenerator
     {
         Transform swing = NewSwing(name, floorPos, yaw, parent);
         Part(swing, "Corde", new Vector3(0f, -0.36f, 0f), new Vector3(0.03f, 0.72f, 0.03f), _matRope, Kind.Dynamic);
-        GameObject body = new GameObject("Corps");
-        body.transform.SetParent(swing, false);
-        body.transform.localPosition = new Vector3(0f, -2.38f, 0f); // tête sous la corde, pieds à environ 0,6 m du sol
-        HumanStanding(body.transform, Kind.Dynamic, 6f, variant);
+        if (!MixamoHanging("Corps", swing, 0.72f, LabyrinthDressing.Who.Civil, LabyrinthDressing.Pose.Hanging))
+        {
+            GameObject body = new GameObject("Corps");
+            body.transform.SetParent(swing, false);
+            body.transform.localPosition = new Vector3(0f, -2.38f, 0f); // tête sous la corde, pieds à environ 0,6 m du sol
+            HumanStanding(body.transform, Kind.Dynamic, 6f, variant);
+        }
         Animate(swing.gameObject, GetSwingClip(Vector3.forward, 4f + variant % 3, 3.6f + (variant % 4) * 0.5f, (variant % 4) * 1.5f));
         FloorDecal(name + "_Flaque", floorPos, RandomFlatDir(), 1.1f, 1.1f, 11, parent);
     }
@@ -1310,6 +1341,11 @@ public static class LabyrinthGenerator
     // Créature rampante morte au sol : corps bas, 6 pattes repliées, mâchoire ouverte
     private static void BuildMonsterCrawler(string name, Vector3 floorPos, float yaw, float scale, Transform parent, int variant)
     {
+        if (MixamoCrawler(name, floorPos, yaw, scale, parent))
+        {
+            FloorDecal(name + "_Flaque", floorPos, RandomFlatDir(), 2.0f * scale, 2.0f * scale, 10 + variant % 2, parent);
+            return;
+        }
         GameObject root = new GameObject(name);
         root.transform.SetParent(parent);
         root.transform.SetPositionAndRotation(floorPos, Quaternion.Euler(0f, yaw, 0f));
@@ -1345,6 +1381,12 @@ public static class LabyrinthGenerator
     {
         Quaternion rot = Quaternion.Euler(0f, yaw, 0f);
         Vector3 fwd = rot * Vector3.forward;
+        if (MixamoSlumped(name, floorAtWall, yaw, parent))
+        {
+            WallDecal(name + "_Glissade", floorAtWall - fwd * 0.12f + Vector3.up * 1.2f, fwd, 0f, 0.8f, 1.6f, 4, parent);
+            FloorDecal(name + "_Flaque", floorAtWall + fwd * 0.6f, fwd, 1.9f, 1.9f, 11, parent);
+            return;
+        }
         GameObject root = new GameObject(name);
         root.transform.SetParent(parent);
         root.transform.SetPositionAndRotation(floorAtWall, rot);
@@ -1376,6 +1418,13 @@ public static class LabyrinthGenerator
         Transform swing = NewSwing(name, floorPos, yaw, parent);
         Kind k = Kind.Dynamic;
         Part(swing, "Chaine", new Vector3(0f, -0.25f, 0f), new Vector3(0.035f, 0.5f, 0.035f), _matChain, k);
+        bool warrok = name == "Monstre_Pendu_2"; // salle 4 : un Warrok teinté (ensanglanté) pendu par les pattes
+        if (MixamoHanging("Corps", swing, 0.5f, LabyrinthDressing.Who.Monster, LabyrinthDressing.Pose.HangingUpsideDown, 1f, warrok ? "Warrok" : null, warrok ? 3 : -1))
+        {
+            Animate(swing.gameObject, GetSwingClip(Vector3.right, 3f + variant % 3, 4.4f + (variant % 3) * 0.6f, (variant % 5) * 1.2f));
+            FloorDecal(name + "_Flaque", floorPos, RandomFlatDir(), 1.7f, 1.7f, 10, parent);
+            return;
+        }
         Part(swing, "Torse", new Vector3(0f, -1.75f, 0f), new Vector3(0.46f, 0.7f, 0.26f), _matMonster, k);
         for (int i = 0; i < 3; i++)
             Part(swing, "Cote", new Vector3(0f, -1.55f - i * 0.17f, 0.135f), new Vector3(0.4f, 0.03f, 0.02f), _matBone, k);
@@ -1861,8 +1910,9 @@ public static class LabyrinthGenerator
         ctrl.zoneIdentifier = zoneId;
         ctrl.transitionDuration = 0.6f;
 
-        CreateBox("Pupitre", pos + new Vector3(0f, 0.45f, 0f), new Vector3(0.6f, 0.9f, 0.5f), root.transform, _matProp, Kind.Detail);
+        GameObject desk = CreateBox("Pupitre", pos + new Vector3(0f, 0.45f, 0f), new Vector3(0.6f, 0.9f, 0.5f), root.transform, _matProp, Kind.Detail);
         GameObject led = CreateBox("Voyant", pos + new Vector3(0f, 0.92f, 0.2f), new Vector3(0.15f, 0.05f, 0.08f), root.transform, _matIndicator, Kind.Dynamic, false);
+        DressLeverBase(desk, led, pos, root.transform); // boîtier power_box_01 (la boîte reste comme collider)
 
         GameObject pivot = new GameObject(cylinder ? "Cylindre_Pivot" : "Levier_Pivot");
         pivot.transform.SetParent(root.transform);
@@ -1993,6 +2043,7 @@ public static class LabyrinthGenerator
         rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
         AddGrab(lantern);
+        DressLantern(lantern); // modèle Lantern_01 (la boîte garde le collider et le nom attendu par l'autel)
         Highlight("Prop_Lanterne", cc + back * 0.55f, 0.75f);
 
         GameObject lightObj = new GameObject("Lanterne_Light");
@@ -2529,7 +2580,7 @@ public static class LabyrinthGenerator
     private static Kit KitAt(int r, int c)
     {
         Room room = RoomAt(r, c);
-        return _kits[room != null ? room.theme : Theme.Classic];
+        return room != null ? _kits[room.theme] : CorridorKit(r, c); // couloir principal ou secondaire
     }
 
     private static Vector3 CellCenter(int r, int c) { return new Vector3(c * TILE + _xOrigin, 0f, -r * TILE + _zOrigin); }

@@ -77,3 +77,6 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 # Les APK vont dans les Releases GitHub, pas dans le dépôt (livrable 3)
+
+# Fichiers temporaires de build Android
+.utmp/
