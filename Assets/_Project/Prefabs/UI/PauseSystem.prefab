@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0278299c14cb46a2977337c589cff1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
-  menuAction: {fileID: 4116954447336496447, guid: b6d5c44ebe3244b7692e81ae8265eb22, type: 3}
+  menuAction: {fileID: 7008271819755515214, guid: 93f534e13ded98449a05f00b1ac14b8b, type: 3}
   menuPanel: {fileID: 0}
   mainPage: {fileID: 0}
   optionsPage: {fileID: 0}
