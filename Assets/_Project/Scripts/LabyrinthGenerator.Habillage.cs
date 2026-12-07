@@ -374,7 +374,8 @@ public static partial class LabyrinthGenerator
         DressRoom5(Sub(decor, "Zone5_Fosse"), Sub(lights, "Zone5_Fosse"));
     }
 
-    // Salle 1 - ambre chaud : canapé (tissu), commode, lecteur de cassettes, carrelage d'entrée, mur d'accent en pierre
+    // Salle 1 - ambre chaud : canapé (tissu), commode, carrelage d'entrée, mur d'accent en pierre
+    // (le lecteur de cassettes posé sur la commode a été retiré : il flottait au-dessus du meuble)
     private static void DressRoom1(Transform g, Transform walls, Transform floors)
     {
         Material fabric = LabyrinthDressing.Variant("PH_Canape_Tissu", "sofa_02", null, new Color(0.80f, 0.62f, 0.48f), false, Color.black, "fabric_pattern_05", 3f);
@@ -385,12 +386,7 @@ public static partial class LabyrinthGenerator
             _sofaSeat = sofa.transform.position + SOUTH * 0.08f;
         }
 
-        GameObject cabinet = AgainstWall("painted_wooden_cabinet", "Commode", 4, 18, EAST, 0f, g, true);
-        if (cabinet != null)
-        {
-            float s = FitWidth("portable_cassette_player", 0.34f);
-            LabyrinthDressing.Place("portable_cassette_player", "Lecteur_Cassettes", g, new Vector3(cabinet.transform.position.x, Top(cabinet), cabinet.transform.position.z) + NORTH * 0.15f, 250f, s);
-        }
+        AgainstWall("painted_wooden_cabinet", "Commode", 4, 18, EAST, 0f, g, true);
 
         Material accent = LabyrinthDressing.Surface("PH_Salle1_Mur_Accent", "rock_wall_06", new Color(0.88f, 0.80f, 0.70f), 2.4f);
         if (accent != null)

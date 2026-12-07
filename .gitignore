@@ -91,3 +91,5 @@ Thumbs.db
 
 # Fichiers temporaires de build Android
 .utmp/
+# Fichiers temporaires de build Android
+.utmp/

@@ -600,6 +600,7 @@ public static partial class LabyrinthGenerator
         ConfigureEnvironment(baked);
         ApplyAmbiance();
         AddTeleportationArea(floors);
+        BuildAudio(root.transform); // sons : pas, portes, ambiances, frayeurs (LabyrinthGenerator.Audio.cs)
 
         // Murs, sols et plafonds sur le layer "walls" (utilisé par HeadCollisionFade, rôle 3)
         int wallsLayer = LayerMask.NameToLayer("walls");
