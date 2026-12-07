@@ -8,10 +8,22 @@ Application VR Unity pour **Meta Quest 3**.
 | Membre | Rôle principal | Compte GitHub |
 |---|---|---|
 | Henock SEGOUN | Gestion de projet et intégration | hsegoun |
-| Kenneth | Interactions VR | _à compléter_ |
+| Kenneth | Interactions VR | MageMonarch |
 | Jean Regis Kabeya | Locomotion, ergonomie et interface | regis685 |
 | Mohamed Souley.K | Environnement et systèmes | promomo722 |
 | Mohamed/Regis | Tests, build et performance | promomo722/regis685 |
+
+## Livrables
+
+| Livrable | Où le trouver |
+|---|---|
+| Vidéo de démonstration sur Meta Quest 3 | [Release v1.0](https://github.com/hsegoun/Labyrinthe-VR/releases/tag/v1.0), fichier `Labyrinthe_Echo_demo.mp4` |
+| Build final (APK) | [Release v1.0](https://github.com/hsegoun/Labyrinthe-VR/releases/tag/v1.0) |
+| Crédits et licences | [docs/CREDITS.md](docs/CREDITS.md) |
+| Utilisation de l'IA générative | [docs/IA.md](docs/IA.md) |
+| Rapport de tests sur Quest 3 | [docs/reunions/rapport.md](docs/reunions/rapport.md) |
+| Journal d'intégration (PR par jalon) | [docs/journal-integration.md](docs/journal-integration.md) |
+| Tâches, jalons et Kanban | onglets [Issues](https://github.com/hsegoun/Labyrinthe-VR/issues), [Milestones](https://github.com/hsegoun/Labyrinthe-VR/milestones) et Projects du dépôt |
 
 ## Objectif et scénario d'utilisation
  
@@ -127,6 +139,7 @@ Labyrinthe-VR/
 ├── Packages/  ProjectSettings/      configuration Unity
 ├── docs/
 │   ├── reunions/                    traces des réunions (MODELE.md, rapport.md : tests sur Quest 3)
+│   ├── journal-integration.md       intégrations dans main, PR par PR et par jalon
 │   ├── CREDITS.md                   ressources externes et licences
 │   └── IA.md                        utilisation de l'IA générative
 ├── inspiration.md                   moodboard Backrooms (Level 0)
