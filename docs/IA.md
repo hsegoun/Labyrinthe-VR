@@ -2,6 +2,10 @@
 
 Une entrée par usage important, regroupées par membre. Chaque membre complète sa propre section.
 
+**Ajouter ses usages** : sur GitHub, ouvrir ce fichier, cliquer sur le crayon (*Edit this file*), remplir une
+ligne par usage dans sa section, puis *Commit changes* → *Create a new branch* → *Propose changes* pour ouvrir
+une pull request. L'intégrateur la fusionne.
+
 ## Mohamed Souley.K — Environnement et systèmes
 
 | Date | Membre | Outil / version | Objectif | Prompt important (résumé) | Vérification et modifications faites par l'équipe |
@@ -42,12 +46,6 @@ Une entrée par usage important, regroupées par membre. Chaque membre complète
 | | | | | | |
 
 ## Jean Régis Kabeya — Locomotion, ergonomie et interface
-
-| Date | Membre | Outil / version | Objectif | Prompt important (résumé) | Vérification et modifications faites par l'équipe |
-|---|---|---|---|---|---|
-| | | | | | |
-
-## Maxumm — Tests, build et performance
 
 | Date | Membre | Outil / version | Objectif | Prompt important (résumé) | Vérification et modifications faites par l'équipe |
 |---|---|---|---|---|---|
