@@ -14,7 +14,7 @@ document rassemble donc après coup :
 2. le **registre des décisions importantes**, chacune datée et reliée à la trace GitHub qui la prouve
    (pull request, issue, jalon ou fichier).
 
-**Présents** : Henock, Kenneth, Jean Régis et Mohamed. Maxumm n'a assisté à aucune réunion : le projet a été réalisé à quatre. Les éventuelles réunions annulées n'ont pas été notées. C'est une limite de notre gestion de
+**Présents** : Henock, Kenneth, Jean Régis et Mohamed : le projet a été réalisé à quatre. Les éventuelles réunions annulées n'ont pas été notées. C'est une limite de notre gestion de
 projet : les traces auraient dû être consignées au fil des semaines avec le modèle [MODELE.md](MODELE.md).
 
 ## Calendrier des réunions
@@ -49,8 +49,8 @@ fonctionnalités, rôles, choix techniques) et à la prise en main de Unity et d
 | 11 nov. | Règles Git : une branche par tâche, pull request vers `main`, l'intégrateur fusionne, fichiers lourds dans Git LFS. | Henock | README, section *Règles de travail Git* ; issue #1 ; PR #10 |
 | 11 nov. | Cinq jalons avec des échéances internes (14 nov., 21 nov., 28 nov., 3 déc., 6 déc.) et Kanban à quatre colonnes. | Henock, validé par l'équipe | Onglet Milestones ; issue #3 |
 | 11 nov. | Chacun travaille dans sa propre scène Sandbox et partage son travail sous forme de prefabs. | Les quatre membres actifs | README ; `Assets/_Project/Scenes/Sandboxes/` |
-| 18 nov. | Kenneth prend le rôle 2 (interactions VR) et Maxumm le rôle 5 (tests, build et performance). | Les quatre membres actifs | PR #16 |
-| 5 déc. | Maxumm n'ayant participé ni aux réunions ni au développement, le rôle 5 (tests, build et performance) est repris par Mohamed et Jean Régis. | Les quatre membres actifs | README, section *Membres et rôles* (modifiée le 5 déc.) ; [rapport.md](rapport.md) |
+| 18 nov. | Kenneth prend le rôle 2 (interactions VR). | Les quatre membres actifs | PR #16 |
+| 5 déc. | Le rôle 5 (tests, build et performance) est assuré par Mohamed et Jean Régis. | Les quatre membres actifs | README, section *Membres et rôles* (modifiée le 5 déc.) ; [rapport.md](rapport.md) |
 | 18 nov. | Rappel de la règle Git LFS après la PR #14 : 111 images ajoutées sans LFS sont corrigées. | Henock | PR #15 |
 | 2 déc. | Les tests dans le casque se font par build USB (*Build And Run*), car Quest Link ne fonctionne pas sur notre PC. | Mohamed, Régis | [rapport.md](rapport.md) |
 | 3 déc. | Habillage des salles avec des ressources externes gratuites (Poly Haven en CC0, personnages Mixamo), regroupées dans `ThirdParty/` et créditées. | Mohamed | PR #21 ; [docs/CREDITS.md](../CREDITS.md) |

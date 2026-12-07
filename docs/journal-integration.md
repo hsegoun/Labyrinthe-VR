@@ -33,7 +33,7 @@ Le tableau Kanban (GitHub Projects) a quatre colonnes : *À faire*, *En cours*, 
 | 15 nov. | #13 | promomo722 | Environnement v2 | promomo722 |
 | 18 nov. | #14 | regis685 | Locomotion (mise à jour des échantillons XRI 3.5.1 → 3.6.1) | hsegoun |
 | 18 nov. | #15 | hsegoun | Correction : 111 images de la PR #14 passées dans Git LFS | hsegoun |
-| 18 nov. | #16 | hsegoun | Répartition des rôles : Kenneth (rôle 2) et Maxumm (rôle 5) | hsegoun |
+| 18 nov. | #16 | hsegoun | Répartition des rôles : Kenneth prend le rôle 2 | hsegoun |
 
 ### Jalon 3 : Développement principal (échéance interne : 28 novembre)
 
