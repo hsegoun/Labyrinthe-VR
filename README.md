@@ -21,6 +21,7 @@ Application VR Unity pour **Meta Quest 3**.
 | Build final (APK) | [Release v1.0](https://github.com/hsegoun/Labyrinthe-VR/releases/tag/v1.0) |
 | Crédits et licences | [docs/CREDITS.md](docs/CREDITS.md) |
 | Utilisation de l'IA générative | [docs/IA.md](docs/IA.md) |
+| Réunions et décisions de l'équipe | [docs/reunions/decisions.md](docs/reunions/decisions.md) |
 | Rapport de tests sur Quest 3 | [docs/reunions/rapport.md](docs/reunions/rapport.md) |
 | Journal d'intégration (PR par jalon) | [docs/journal-integration.md](docs/journal-integration.md) |
 | Tâches, jalons et Kanban | onglets [Issues](https://github.com/hsegoun/Labyrinthe-VR/issues), [Milestones](https://github.com/hsegoun/Labyrinthe-VR/milestones) et Projects du dépôt |
@@ -138,7 +139,7 @@ Labyrinthe-VR/
 │   │                                générés par Unity et les packages XR (ne pas modifier)
 ├── Packages/  ProjectSettings/      configuration Unity
 ├── docs/
-│   ├── reunions/                    traces des réunions (MODELE.md, rapport.md : tests sur Quest 3)
+│   ├── reunions/                    décisions de l'équipe (decisions.md), modèle, rapport de tests sur Quest 3
 │   ├── journal-integration.md       intégrations dans main, PR par PR et par jalon
 │   ├── CREDITS.md                   ressources externes et licences
 │   └── IA.md                        utilisation de l'IA générative
