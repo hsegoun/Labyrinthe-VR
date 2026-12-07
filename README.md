@@ -19,6 +19,7 @@ Application VR Unity pour **Meta Quest 3**.
 |---|---|
 | Vidéo de démonstration sur Meta Quest 3 | [Release v1.0](https://github.com/hsegoun/Labyrinthe-VR/releases/tag/v1.0), fichier `Labyrinthe_Echo_demo.mp4` |
 | Build final (APK) | [Release v1.0](https://github.com/hsegoun/Labyrinthe-VR/releases/tag/v1.0) |
+| Captures d'écran | section [Captures d'écran](#captures-décran), images dans [docs/captures/](docs/captures) |
 | Crédits et licences | [docs/CREDITS.md](docs/CREDITS.md) |
 | Utilisation de l'IA générative | [docs/IA.md](docs/IA.md) |
 | Réunions et décisions de l'équipe | [docs/reunions/decisions.md](docs/reunions/decisions.md) |
@@ -56,6 +57,19 @@ immobile et animé (décor) surveille le fond de la fosse de la salle 5.
 | 8 | Stabilité Quest 3 | Build installé par câble USB-C (Build And Run) et testé dans le casque |
 | 9 | Performance | Objectif 72 Hz : éclairage baké, textures limitées à 1024 px, décor statique, pas de MeshCollider. Mesures dans le casque : _à compléter_ |
  
+## Captures d'écran
+
+Images tirées de la vidéo de démonstration, filmée dans le casque Meta Quest 3.
+
+| | |
+|---|---|
+| ![Salle 1 : panneau d'instructions, socle de la clé et manettes](docs/captures/1-salle-panneau.jpg) | ![Objet interactif mis en valeur par un cadre lumineux](docs/captures/2-objet-interactif.jpg) |
+| Salle 1 : panneau d'instructions, socle interactif et manettes | Les objets interactifs sont mis en valeur |
+| ![Levier à activer sur son boîtier](docs/captures/3-levier.jpg) | ![Couloir et ambiance de salle](docs/captures/4-ambiance-couloir.jpg) |
+| Levier à activer | Chaque salle a sa propre ambiance |
+| ![Écran de fin : BRAVO, sortie du labyrinthe](docs/captures/5-sortie-bravo.jpg) | |
+| Sortie à 10/10 objectifs : écran de fin | |
+
 ## Version de Unity et packages XR
  
 - Unity : **6000.6.7f1** (Universal Render Pipeline 17.6.0)
