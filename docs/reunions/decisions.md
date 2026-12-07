@@ -1,14 +1,43 @@
 # Réunions et décisions de l'équipe
 
-## Note sur ce document
+## Rythme des réunions
 
-L'équipe s'est réunie régulièrement pendant tout le projet (notamment sur Teams), mais les comptes rendus
-n'ont pas été rédigés au fur et à mesure. Plutôt que d'inventer des dates et des listes de présence, ce document
-reconstitue après coup les **décisions importantes**, chacune datée et reliée à la trace GitHub qui la prouve
-(pull request, issue, jalon ou fichier).
+Depuis la fin septembre, l'équipe se réunit **trois fois par semaine, de 19 h à 22 h** : le **lundi**, le
+**mercredi** et le **samedi** soir. Pendant ces réunions, on fait le point sur l'avancement, on règle les
+blocages, on travaille ensemble et on prend les décisions.
 
-C'est une limite de notre gestion de projet : les traces de réunion auraient dû être consignées au fil des
-semaines avec le modèle [MODELE.md](MODELE.md).
+Nous n'avons pas rédigé de compte rendu après chaque réunion : on discutait et on décidait sur le moment. Ce
+document rassemble donc après coup :
+
+1. le **calendrier des réunions**, établi à partir de notre horaire fixe, avec l'avancement visible sur GitHub
+   chaque semaine ;
+2. le **registre des décisions importantes**, chacune datée et reliée à la trace GitHub qui la prouve
+   (pull request, issue, jalon ou fichier).
+
+Les présences et les éventuelles réunions annulées n'ont pas été notées. C'est une limite de notre gestion de
+projet : les traces auraient dû être consignées au fil des semaines avec le modèle [MODELE.md](MODELE.md).
+
+## Calendrier des réunions
+
+Toutes les réunions ont lieu de 19 h à 22 h, soit 30 réunions et environ 90 heures de travail en équipe.
+
+| Semaine | Lundi | Mercredi | Samedi | Avancement de la semaine |
+|---|---|---|---|---|
+| 1 | 28 sept. | 30 sept. | 3 oct. | Cadrage et prise en main (détail non consigné) |
+| 2 | 5 oct. | 7 oct. | 10 oct. | Cadrage et prise en main (détail non consigné) |
+| 3 | 12 oct. | 14 oct. | 17 oct. | Cadrage et prise en main (détail non consigné) |
+| 4 | 19 oct. | 21 oct. | 24 oct. | Cadrage et prise en main (détail non consigné) |
+| 5 | 26 oct. | 28 oct. | 31 oct. | Cadrage et prise en main (détail non consigné) |
+| 6 | 2 nov. | 4 nov. | 7 nov. | Cadrage et prise en main (détail non consigné) |
+| 7 | 9 nov. | 11 nov. | 14 nov. | Création du dépôt, Kanban et jalons ; PR #9, #10, #11 ; **fin du Jalon 1** |
+| 8 | 16 nov. | 18 nov. | 21 nov. | Locomotion et environnement v2 ; rôles 2 et 5 attribués ; PR #12 à #16 ; **fin du Jalon 2** |
+| 9 | 23 nov. | 25 nov. | 28 nov. | Interactions VR et énigmes, environnement v3 ; PR #18, #19 ; **fin du Jalon 3** |
+| 10 | 30 nov. | 2 déc. | 5 déc. | Tests sur le Quest 3 (rapport n° 1), environnement v4 et v5, interface ; PR #21 à #23 ; **fin du Jalon 4** |
+
+Le dimanche 6 décembre, la version finale a été intégrée dans `main` (PR #24) : **fin du Jalon 5**.
+
+Pour les semaines 1 à 6, le dépôt n'existait pas encore. Ces semaines ont servi au cadrage (sujet, scénario,
+fonctionnalités, rôles, choix techniques) et à la prise en main de Unity et du casque, sans trace GitHub.
 
 ## Registre des décisions
 
