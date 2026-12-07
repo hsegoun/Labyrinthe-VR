@@ -93,3 +93,7 @@ Thumbs.db
 .utmp/
 # Fichiers temporaires de build Android
 .utmp/
+
+# Scènes de récupération créées par Unity après un plantage
+[Aa]ssets/_Recovery/
+[Aa]ssets/_Recovery.meta
